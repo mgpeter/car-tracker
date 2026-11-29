@@ -75,6 +75,14 @@ public sealed class McpToolClassificationTests
     }
 
     [Fact]
+    public void No_name_in_the_audited_read_list_is_missing_from_the_catalogue()
+    {
+        var names = Catalogue().Select(t => t.Name).ToHashSet(StringComparer.Ordinal);
+
+        Assert.Empty(McpToolClassification.AuditedReadToolNames.Except(names));
+    }
+
+    [Fact]
     public void Every_tool_is_classified_exactly_once()
     {
         var catalogue = Catalogue().ToList();
@@ -92,8 +100,9 @@ public sealed class McpToolClassificationTests
     [Fact]
     public void Offer_to_file_is_a_read_with_no_write_policy()
     {
-        // It writes nothing, so it is neither audited on `/mcp` nor approval-required in the chat, and a
-        // read-scope token reaches it: `/mcp` is gated by McpRead and only the write policy refuses that token.
+        // It writes nothing, so it is not approval-required in the chat, and a read-scope token reaches it:
+        // `/mcp` is gated by McpRead and only the write policy refuses that token. It is audited all the same,
+        // as an audited read (McpAuditFilterTests).
         var method = typeof(FilingTools).GetMethods()
             .Single(m => m.GetCustomAttribute<McpServerToolAttribute>()?.Name == "offer_to_file");
 

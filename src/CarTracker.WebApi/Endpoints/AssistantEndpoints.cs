@@ -34,7 +34,7 @@ public static class AssistantEndpoints
 
         group.MapGet("/audit", ListAuditAsync)
             .WithName("ListAssistantAudit")
-            .WithSummary("The write-audit trail — every change the assistant made, newest first. Reads are counted on the token, not listed.");
+            .WithSummary("The assistant audit trail: every change the assistant made and every filing offer, newest first. Other reads are counted on the token, not listed.");
 
         return app;
     }

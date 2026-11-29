@@ -25,7 +25,13 @@ public sealed class AssistantAudit(
     TimeProvider timeProvider)
     : IAssistantAudit
 {
-    public async Task RecordWriteAsync(string tool, int? vehicleId, string summary, CancellationToken cancellationToken = default)
+    public Task RecordWriteAsync(string tool, int? vehicleId, string summary, CancellationToken cancellationToken = default) =>
+        RecordAsync(tool, vehicleId, summary, countsAsWrite: true, cancellationToken);
+
+    public Task RecordAuditedReadAsync(string tool, int? vehicleId, string summary, CancellationToken cancellationToken = default) =>
+        RecordAsync(tool, vehicleId, summary, countsAsWrite: false, cancellationToken);
+
+    private async Task RecordAsync(string tool, int? vehicleId, string summary, bool countsAsWrite, CancellationToken cancellationToken)
     {
         var tokenClaim = httpContextAccessor.HttpContext?.User.FindFirst(AssistantClaims.TokenId)?.Value;
         if (!int.TryParse(tokenClaim, out var tokenId)) return;
@@ -42,8 +48,11 @@ public sealed class AssistantAudit(
             TimestampUtc = timeProvider.GetUtcNow(),
         });
 
-        var token = await context.AssistantTokens.FindAsync([tokenId], cancellationToken);
-        if (token is not null) token.WriteCount++;
+        if (countsAsWrite)
+        {
+            var token = await context.AssistantTokens.FindAsync([tokenId], cancellationToken);
+            if (token is not null) token.WriteCount++;
+        }
 
         await context.SaveChangesAsync(cancellationToken);
     }

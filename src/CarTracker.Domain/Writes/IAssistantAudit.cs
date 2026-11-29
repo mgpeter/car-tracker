@@ -8,11 +8,20 @@ namespace CarTracker.Domain.Writes;
 public interface IAssistantAudit
 {
     Task RecordWriteAsync(string tool, int? vehicleId, string summary, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Records a read that is audited (<c>offer_to_file</c>): the same trail row, without counting it as one of
+    /// the token's writes.
+    /// </summary>
+    Task RecordAuditedReadAsync(string tool, int? vehicleId, string summary, CancellationToken cancellationToken = default);
 }
 
 /// <summary>The default: does nothing. Used wherever there is no MCP request in play (the web endpoints, tests).</summary>
 public sealed class NullAssistantAudit : IAssistantAudit
 {
     public Task RecordWriteAsync(string tool, int? vehicleId, string summary, CancellationToken cancellationToken = default) =>
+        Task.CompletedTask;
+
+    public Task RecordAuditedReadAsync(string tool, int? vehicleId, string summary, CancellationToken cancellationToken = default) =>
         Task.CompletedTask;
 }

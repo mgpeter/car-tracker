@@ -213,7 +213,7 @@ export function AssistantAccessPanel() {
         {audit.data && audit.data.length > 0 && (
           <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'minmax(0, 1fr)' }}>
             <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: 0.5, color: 'var(--muted)' }}>
-              Write trail - reads are counted, not listed
+              Write trail - filing offers are listed too, other reads are only counted
             </div>
             {/* `a.summary` is unbounded server-supplied JSON in a mono face. `overflowWrap: anywhere` because
                 it has no spaces to break at - `break-word` would not help. */}

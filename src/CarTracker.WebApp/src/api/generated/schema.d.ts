@@ -891,7 +891,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The write-audit trail — every change the assistant made, newest first. Reads are counted on the token, not listed. */
+        /** The assistant audit trail: every change the assistant made and every filing offer, newest first. Other reads are counted on the token, not listed. */
         get: operations["ListAssistantAudit"];
         put?: never;
         post?: never;

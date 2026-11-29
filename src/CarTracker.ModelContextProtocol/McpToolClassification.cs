@@ -35,4 +35,20 @@ public static class McpToolClassification
 
     /// <summary>True when <paramref name="toolName"/> changes a row, and so needs an audit entry and a human.</summary>
     public static bool IsWrite(string toolName) => WriteToolNames.Contains(toolName);
+
+    /// <summary>
+    /// Reads that still leave an audit row on `/mcp`. They need no <c>McpWrite</c> scope and no confirmation in
+    /// the chat, and they do not count towards a token's writes.
+    /// </summary>
+    /// <remarks>
+    /// <c>offer_to_file</c> saves nothing, but it hands out a link that pre-fills an upload, so the owner can see
+    /// every offer a token made (assistant-photo-filing A1).
+    /// </remarks>
+    public static IReadOnlySet<string> AuditedReadToolNames { get; } = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "offer_to_file",
+    };
+
+    /// <summary>True when <paramref name="toolName"/> is a read that is audited on `/mcp`.</summary>
+    public static bool IsAuditedRead(string toolName) => AuditedReadToolNames.Contains(toolName);
 }

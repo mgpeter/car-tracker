@@ -31,7 +31,8 @@ Account → **Assistant access** → *Add token…* - give it a name and a scope
 - **Read-write** - also reaches the write tools (`log_fuel_fillup`, `log_expense`, `mark_check_done`, …).
 
 The secret is shown **once**. Copy it then; only its hash is stored. Revoke a token from the same panel; every
-write a token made is listed in the write-audit trail beneath it (reads are counted on the token, not listed).
+write a token made, and every filing offer (`offer_to_file`), is listed in the audit trail beneath it. Other
+reads are counted on the token, not listed.
 
 ## 2. Point Claude Desktop at it
 
@@ -147,7 +148,8 @@ Documents with the upload sheet already filled in; it authorises nothing, and th
 the record and your document allowance again. Opened on a phone that is not signed in, the link survives
 sign-in. A link naming a vehicle that is not in your garage is refused rather than filed against another car.
 
-`offer_to_file` is a read: any token may call it, and it writes no audit row. The link is absolute only when
+`offer_to_file` is a read: any token may call it, and it does not count as one of the token's writes, but
+each offer is listed in the token's audit trail. The link is absolute only when
 the deployment sets `App:PublicOrigin` (`APP_PUBLIC_ORIGIN`, for example `https://cambelt.app`). **Blank means
 path-only links**: the tool returns `/file?...` and says to open Cambelt and go to that address.
 

@@ -13,9 +13,10 @@ namespace CarTracker.ModelContextProtocol.Tools;
 /// <remarks>
 /// <para>
 /// <b>A read, and it stays one.</b> There is no <c>[Authorize(Policy = "McpWrite")]</c> here and the tool is not
-/// in <see cref="McpToolClassification.WriteToolNames"/>: it saves nothing, so it needs neither the in-app
-/// confirmation nor an audit row, and a read-scope token may call it. The write is the owner's own upload,
-/// from the chat's filing card or the upload sheet a filing link opens.
+/// in <see cref="McpToolClassification.WriteToolNames"/>: it saves nothing, so it needs no in-app confirmation
+/// and a read-scope token may call it. It is an audited read (<see cref="McpToolClassification.AuditedReadToolNames"/>),
+/// so each offer over `/mcp` is listed in the token's trail. The write is the owner's own upload, from the chat's
+/// filing card or the upload sheet a filing link opens.
 /// </para>
 /// <para>
 /// An MCP client's model sees pixels and has no file to hand over, and MCP has no upload mechanism, so the tool
@@ -44,7 +45,7 @@ public sealed class FilingTools
         [Description("The category, from the grouped list (MOT, Insurance, PartsReceipt, CarPhoto, ConditionPhoto...).")]
         DocumentType type,
         [Description("A short title for the document, at most 160 characters.")] string title,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("The date on the document or when the photo was taken (yyyy-MM-dd).")] DateOnly? documentDate = null,
         [Description("Attach to this service record. At most one of the three link ids.")] int? serviceRecordId = null,
         [Description("Attach to this expense. At most one of the three link ids.")] int? expenseEntryId = null,

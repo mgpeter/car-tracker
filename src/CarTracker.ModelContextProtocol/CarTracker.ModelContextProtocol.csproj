@@ -26,6 +26,7 @@
     -->
     <PackageReference Include="Microsoft.Extensions.AI.Abstractions" />
     <ProjectReference Include="..\CarTracker.Domain\CarTracker.Domain.csproj" />
+    <InternalsVisibleTo Include="CarTracker.Data.Tests" />
   </ItemGroup>
 
 </Project>
