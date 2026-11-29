@@ -98,6 +98,7 @@ export function ChatPanel({
                       original={originalOf(card.key)}
                       onFiled={() => markFiled(card.key)}
                       onDismiss={() => dismissCard(card.key)}
+                      hold={batch !== null ? 'draft' : busy ? 'turn' : null}
                     />
                   ))}
                 </div>

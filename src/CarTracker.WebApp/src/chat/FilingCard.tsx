@@ -19,6 +19,18 @@ import type { FilingCardState } from './useChat'
 const LOW_ALLOWANCE = 10
 
 /**
+ * Why a default card cannot be filed yet: the turn is still running, or a draft from it waits for the owner.
+ * The assistant offers after the write it led to (a receipt after its expense), so until then the default
+ * may be wrong: a receipt would go in as a car photo.
+ */
+export type FilingHold = 'turn' | 'draft' | null
+
+const HOLD_NOTE: Record<Exclude<FilingHold, null>, string> = {
+  turn: "Waiting for the assistant's suggestion.",
+  draft: 'Save or discard the draft first. The assistant suggests where this goes after that.',
+}
+
+/**
  * One attachment, offered for filing.
  *
  * It shows what would be filed (category, title, date, vehicle, link) and whether that is the default or the
@@ -32,6 +44,7 @@ export function FilingCard({
   original,
   onFiled,
   onDismiss,
+  hold = null,
 }: {
   card: FilingCardState
   /** The panel's vehicle, used until an offer names one. */
@@ -40,6 +53,8 @@ export function FilingCard({
   original: File | undefined
   onFiled: () => void
   onDismiss: () => void
+  /** Holds File on a default card; an assistant's suggestion is never held. */
+  hold?: FilingHold
 }) {
   const { data: types } = useDocumentTypes()
   const needsGarage = card.registration === null && vehicle === null
@@ -55,9 +70,10 @@ export function FilingCard({
   const label = categoryLabel(card.type, types)
   const remaining = card.allowance === null ? null : Math.max(0, card.allowance.limit - card.allowance.used)
   const screen = kindOf(card.type, types) === 'Photo' ? 'photos' : 'documents'
+  const held = card.source === 'default' ? hold : null
 
   const file = async () => {
-    if (reg === null || original === undefined || pending) return
+    if (reg === null || original === undefined || pending || held !== null) return
     setPending(true)
     setRefused(null)
     const result = await uploadDocument(reg, original, {
@@ -124,13 +140,14 @@ export function FilingCard({
           {remaining !== null && remaining < LOW_ALLOWANCE && (
             <p className="fcard-left">{remaining} left on your plan</p>
           )}
+          {held !== null && <p className="fcard-left">{HOLD_NOTE[held]}</p>}
           {refused !== null && (
             <p className="fcard-err" role="alert">
               {refused}
             </p>
           )}
           <div className="fcard-acts">
-            <Btn onClick={() => void file()} disabled={pending || reg === null || original === undefined}>
+            <Btn onClick={() => void file()} disabled={pending || held !== null || reg === null || original === undefined}>
               {pending ? 'Filing…' : 'File'}
             </Btn>
             <Mark onClick={() => setEditing(true)}>Edit</Mark>

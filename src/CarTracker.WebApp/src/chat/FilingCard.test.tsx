@@ -272,6 +272,60 @@ describe('FilingCard, as the chat panel renders it', () => {
   })
 })
 
+describe('a default card while the assistant is still working', () => {
+  // Seen on cambelt.app: a receipt sat as "Car photo", titled with its file name, until the expense it led to
+  // was saved, and File would have filed it as a car photo. The default is held until the turn has settled.
+  const DRAFT = {
+    pendingWriteId: 'pw_1',
+    drafts: [{ callId: 'call-1', tool: 'log_expense', title: 'Log expense', arguments: { category: 'Parts', amount: 63.2 }, schema: { properties: { category: { type: 'string' }, amount: { type: 'number' } } } }],
+  }
+
+  it('holds File while the turn is running', async () => {
+    mockApi({ chat: [new Promise<Response>(() => {})] })
+    renderPanel()
+
+    await sendWith([PHOTO], 'Here she is')
+
+    const photo = await findCard('IMG_2041.JPG')
+    expect(within(photo).getByRole('button', { name: 'File' })).toBeDisabled()
+    expect(within(photo).getByText(/Waiting for the assistant's suggestion/)).toBeInTheDocument()
+  })
+
+  it('holds File while a draft from the turn waits, and opens it with the offer that follows', async () => {
+    mockApi({
+      chat: [
+        stream(frame('pending_write', DRAFT), frame('done', { messages: [] })),
+        stream(frame('filing_offer', { offer: offer({ attachment: 1 }) }), frame('done', { messages: [] })),
+      ],
+    })
+    renderPanel()
+
+    await sendWith([RECEIPT])
+    await screen.findByRole('button', { name: 'Save it' })
+
+    const receipt = card('euro-car-parts.pdf')
+    expect(within(receipt).getByRole('button', { name: 'File' })).toBeDisabled()
+    expect(within(receipt).getByText(/Save or discard the draft first/)).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Save it' }))
+
+    await within(receipt).findByText('Suggested by the assistant')
+    expect(within(receipt).getByRole('button', { name: 'File' })).toBeEnabled()
+    expect(within(receipt).queryByText(/Save or discard the draft first/)).not.toBeInTheDocument()
+  })
+
+  it('opens File on the default once the turn ends with no offer', async () => {
+    mockApi({ chat: [stream(frame('done', { messages: [] }))] })
+    renderPanel()
+
+    await sendWith([PHOTO], 'Here she is')
+
+    const photo = await findCard('IMG_2041.JPG')
+    await waitFor(() => expect(within(photo).getByRole('button', { name: 'File' })).toBeEnabled())
+    expect(within(photo).queryByText(/Waiting for the assistant's suggestion/)).not.toBeInTheDocument()
+  })
+})
+
 describe('File', () => {
   it('posts the original file, its renditions and the offer, then links to where it went', async () => {
     mockApi({ chat: [stream(frame('filing_offer', { offer: offer({ attachment: 1 }) }), frame('done', { messages: [] }))] })
