@@ -40,6 +40,8 @@ public sealed class SystemPromptTests(Xunit.Abstractions.ITestOutputHelper outpu
     [InlineData("`CarPhoto`")]
     [InlineData("When you cannot place a photo, use `CarPhoto`")]
     [InlineData("Never say a file has been filed")]
+    [InlineData("Do not quote the link `offer_to_file` returns")]
+    [InlineData("the card is how the owner files it")]
     public void The_prompt_tells_the_model_to_offer_filing_for_every_attachment(string rule)
     {
         // The card appears by default whatever the model does; these rules are what make the model fill it in

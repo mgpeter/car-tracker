@@ -57,6 +57,8 @@ internal static class ChatSystemPrompt
         - A photo of the car that is not a paper and not evidence for an issue is `CarPhoto`. Damage or wear for
           a known issue is `ConditionPhoto`, linked to that issue. When you cannot place a photo, use `CarPhoto`.
         - Never say a file has been filed or saved. The owner files it by pressing File on the card.
+        - Do not quote the link `offer_to_file` returns, here or as an address to open: the card is how the owner
+          files it in this panel.
 
         # Writing
 
