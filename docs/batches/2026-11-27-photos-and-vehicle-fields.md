@@ -51,6 +51,13 @@
   pre-filled MOT upload all pass. Three problems found and fixed: the Engine oil row and its capacity vanished
   after a clear (0.32.1); the refused `/file` page had no app shell (0.32.2); dev uploads in
   `src/CarTracker.WebApi/documents-data/` were not gitignored. Web suite 885/889 (4 skipped), tsc clean
+- PR #13 merged; `v0.32.2` tagged and deployed to cambelt.app, `APP_PUBLIC_ORIGIN` set on the shared host
+- Production run 2026-11-28 (Playwright, live chat key, throwaway car TEST 01 kept for future checks):
+  photo-filing deliverables 1 and 2 pass. Three problems logged as photo-filing tasks 8-10: an omitted
+  `vehicle` files to the default car, not the one on screen; the reply quotes the `/file` link in the app; the
+  default card proposes a receipt as a car photo until the assistant's offer arrives
+- 2026-11-29: photo-filing tasks 6 and 8-10 done (`0.33.0`-`0.33.3`, b8c37a1..10b917f); .NET 988/994 (6 skipped), web
+  888/892 (4 skipped), tsc clean
 
 ## Review
 
@@ -62,7 +69,7 @@
   - photo-filing A1: keep offer_to_file a read but audit it over MCP -> follow-up task 6
 - Low/medium: all 42 accepted
 - Totals: 47 accepted, 2 overridden, 0 deferred
-- Owed by hand before release (after the localhost run): photo-gallery 2.7 (the 400 and 404 answers) and 6.7
-  (iPhone HEIC, Compare layout); photo-filing 5.6 (chat cards with a live `Chat:ApiKey`, a real MCP client)
+- Owed by hand (after the production run): photo-gallery 2.7 (the 400 and 404 answers) and 6.7 (iPhone HEIC,
+  Compare layout); photo-filing 5.6 (a real MCP client and a read-scope token)
 - Deploy note: the shared host's compose copy needs App__PublicOrigin and APP_PUBLIC_ORIGIN=https://cambelt.app
 

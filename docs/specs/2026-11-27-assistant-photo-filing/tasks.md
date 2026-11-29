@@ -199,22 +199,35 @@ These are the tasks to be completed for the spec detailed in
         out, it survived Auth0 sign-in and opened Documents with the sheet set to MOT, titled and dated, and
         saving filed it under "Legal & cover"; a link for a car outside the garage was refused. Still owed:
         deliverables 1 and 2 (needs `Chat:ApiKey`) and a real MCP client with a read-scope token
+        Run 2026-11-28 on cambelt.app (`0.32.2`, live chat key, Playwright) on the throwaway car TEST 01, kept
+        for future checks: deliverable 1 passes (a Euro Car Parts receipt drafted a £40.18 Repair/Parts expense;
+        once it was confirmed the card became "Parts receipt" linked to that expense, and File put it on the
+        expense's "Papers & photos" strip); deliverable 2 passes (a plain car photo got a "Car photo" card and
+        File added it to Photos with a thumbnail). Filing links on the admin panel read `https://cambelt.app`.
+        Three problems found, follow-up tasks 8-10. Still owed: deliverable 3 from a real MCP client, and
+        `offer_to_file` answering a read-scope token while a write tool refuses it
   - [x] 5.7 Verify all tests pass: the full suite once (`dotnet test`;
         `NODE_OPTIONS=--no-webstorage npx vitest run`; `npx tsc -b`)
 
 ## Follow-ups from batch review
 
-- [ ] 6. **Rework A1: audit offer_to_file calls over MCP**
-  - [ ] 6.1 Write integration tests (Data.Tests, real PostgreSQL): an `offer_to_file` call on `/mcp` with a
+- [x] 6. **Rework A1: audit offer_to_file calls over MCP**
+  - [x] 6.1 Write integration tests (Data.Tests, real PostgreSQL): an `offer_to_file` call on `/mcp` with a
         read-scope token writes one audit row naming the tool and the token; a plain read tool still writes
         none; `offer_to_file` stays callable with a read-scope token and stays out of
         `McpToolClassification.WriteToolNames`
-  - [ ] 6.2 Add an "audited read" list to `McpToolClassification` holding `offer_to_file`, and make
+        Done as `McpAuditFilterTests` against a recording `IAssistantAudit`, not over `/mcp`: a
+        `RequestContext` needs a live `McpServer`, and the row itself is written by the WebApi's
+        `AssistantAudit`, which no test project references. That side (`RecordAuditedReadAsync` adds the row
+        without bumping `WriteCount`) is covered by review only
+  - [x] 6.2 Add an "audited read" list to `McpToolClassification` holding `offer_to_file`, and make
         `McpAuditFilter` record calls to tools on that list as well as writes; the chat keeps treating the tool
-        as a read (no `PendingWriteStore` confirmation)
-  - [ ] 6.3 Update `docs/mcp-connect.md` and the admin audit view's copy if they describe audited tools as
-        writes only
-  - [ ] 6.4 Verify all tests pass (`dotnet test`; `NODE_OPTIONS=--no-webstorage npx vitest run`; `npx tsc -b`)
+        as a read (no `PendingWriteStore` confirmation). Audited reads go through a new
+        `IAssistantAudit.RecordAuditedReadAsync`, so an offer is listed in the trail but is not counted as one
+        of the token's writes
+  - [x] 6.3 Update `docs/mcp-connect.md` and the admin audit view's copy if they describe audited tools as
+        writes only. Also the `/api/assistant/audit` summary (contract regenerated) and the panel's trail label
+  - [x] 6.4 Verify all tests pass (`dotnet test`; `NODE_OPTIONS=--no-webstorage npx vitest run`; `npx tsc -b`)
 
 ## Follow-ups from the localhost run
 
@@ -224,3 +237,44 @@ These are the tasks to be completed for the spec detailed in
   - [x] 7.2 `FileLinkPage` renders in `AppShell` under a new `filing` scope (no vehicle, so no vehicle links,
         bottom nav or chat dock) with `current="file"`
   - [x] 7.3 Verify all tests pass (`NODE_OPTIONS=--no-webstorage npx vitest run`; `npx tsc -b`)
+
+## Follow-ups from the production run
+
+- [x] 8. **Default an omitted `vehicle` to the car on screen in chat**
+  - [x] 8.1 Write tests (Chat.Tests or Data.Tests): with the chat request's vehicle set to a car that is not
+        the account default, an `offer_to_file` call with no `vehicle` proposes filing to the car on screen;
+        with no vehicle on the request it still uses the default; an explicit `vehicle` always wins
+        Done in `FilingOfferTests`, plus: a plate spaced differently still matches, and a car on screen that
+        is not in the owner's garage falls back to the default
+  - [x] 8.2 Decide the scope: only `offer_to_file`, or every chat tool that resolves a vehicle through
+        `ToolHelpers.ResolveVehicleAsync`. MCP keeps "omit for the default vehicle", since it has no screen
+        Every chat tool: the chat already tells the model the car on screen is the one "it" means, so one rule
+        for all tools matches that. A scoped `ScreenVehicle` (Domain) is set by the chat endpoints from the
+        request's vehicle (the pending record's on confirm and decline) and read by `VehicleResolver`; `/mcp`
+        never sets it. The 48 tool descriptions now read "Omit for the car on screen (in-app chat) or the
+        default vehicle"
+  - [x] 8.3 Fill the request's vehicle in on the chat tool path when the model omits it (seen on prod: the
+        first offer for a photo sent from TEST 01 went to BT53 AKJ, then the model called `list_vehicles` and
+        redid it)
+  - [x] 8.4 Verify all tests pass (`dotnet test`)
+
+- [x] 9. **Keep the `/file` link out of in-app chat replies**
+  - [x] 9.1 Write a test on `ChatSystemPrompt`: the filing rules tell the model not to quote the link,
+        because the card files it
+  - [x] 9.2 Add that rule under "Filing what you were shown" in `ChatSystemPrompt.cs` (seen on prod: both
+        replies ended "open it to file: https://cambelt.app/file?...")
+  - [x] 9.3 Verify all tests pass (`dotnet test`)
+
+- [x] 10. **Fix the default filing card for a receipt before the assistant's offer**
+  - [x] 10.1 Write component tests (vitest): before a `filing_offer` arrives, an image card does not propose
+        "Car photo" titled with the file name when a drafted write is pending for that attachment, or File is
+        held until the offer arrives; decide which in the task
+        Held: the client cannot tell a receipt from a car photo, so the default stays and File waits. A
+        default card holds File while the turn runs ("Waiting for the assistant's suggestion.") and while a
+        draft from it waits ("Save or discard the draft first..."); an assistant's suggestion is never held,
+        and Edit stays open because the sheet shows the category before saving
+  - [x] 10.2 Change the default in `useChat.ts` (every image defaults to `CarPhoto`, titled with the file
+        name and dated today) or hold the card's File button while the assistant is still answering. Seen on
+        prod: a receipt sat as "Car photo", "receipt", today, until the expense was confirmed, and pressing
+        File then would have filed it as a car photo
+  - [x] 10.3 Verify all tests pass (`NODE_OPTIONS=--no-webstorage npx vitest run`; `npx tsc -b`)
