@@ -15,6 +15,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IDerivedMetricsService, DerivedMetricsService>();
         // Resolves an MCP tool's optional vehicle arg (registration or id) to a vehicle, default-first (DEC-007).
         services.AddScoped<VehicleResolver>();
+        // The car on screen in the in-app chat; VehicleResolver prefers it for an omitted vehicle. Unset on /mcp.
+        services.AddScoped<ScreenVehicle>();
         services.AddScoped<VehicleFactory>();
         // The fourth expense mirror: the car itself. Create and edit both go through it, so the purchase price
         // cannot be a stored number that reaches no figure.

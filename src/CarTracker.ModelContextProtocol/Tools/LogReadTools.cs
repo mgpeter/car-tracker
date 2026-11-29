@@ -24,7 +24,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<IReadOnlyList<ExpenseItem>>> ListExpenses(
         VehicleResolver resolver,
         ExpenseService expenses,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -41,7 +41,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<IReadOnlyList<FuelEntryMetrics>>> ListFuelFillups(
         VehicleResolver resolver,
         IDerivedMetricsService metrics,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -58,7 +58,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<IReadOnlyList<MileageReadingItem>>> ListMileage(
         VehicleResolver resolver,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -71,7 +71,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<IReadOnlyList<ServiceRecordItem>>> ListServiceHistory(
         VehicleResolver resolver,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -84,7 +84,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<IReadOnlyList<TyreReadingItem>>> ListTyreReadings(
         VehicleResolver resolver,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -97,7 +97,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<IReadOnlyList<WashItem>>> ListWashLog(
         VehicleResolver resolver,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -110,7 +110,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<IReadOnlyList<EquipmentItemDto>>> ListEquipment(
         VehicleResolver resolver,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -125,7 +125,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<IReadOnlyList<CheckDefinitionResponse>>> ListCheckDefinitions(
         VehicleResolver resolver,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -140,7 +140,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<TaskLog>> GetOpenTasks(
         VehicleResolver resolver,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -157,7 +157,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<IssueLog>> GetIssues(
         VehicleResolver resolver,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -173,7 +173,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<IReadOnlyList<AnomalyItem>>> GetDataIntegrity(
         VehicleResolver resolver,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Include Corrected/Accepted/Dismissed flags, not just Open ones.")] bool includeResolved = false,
         CancellationToken cancellationToken = default)
     {
@@ -192,7 +192,7 @@ public sealed class LogReadTools
     public static async Task<McpResult<VehicleReference>> GetReference(
         VehicleResolver resolver,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);

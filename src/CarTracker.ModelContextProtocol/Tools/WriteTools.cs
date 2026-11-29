@@ -48,7 +48,7 @@ public sealed class WriteTools
         [Description("Odometer at the fill.")] int mileage,
         [Description("Litres pumped — the basis of MPG.")] decimal litres,
         [Description("Price per litre in £.")] decimal pricePerLitre,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Receipt total in £. Omit to compute litres × price.")] decimal? totalCost = null,
         [Description("Filling station.")] string? station = null,
         [Description("Full, Half or Quarter. Omit to treat as a full fill.")] FillLevel? fillLevel = null,
@@ -101,7 +101,7 @@ public sealed class WriteTools
         [Description("Date of the service (yyyy-MM-dd).")] DateOnly serviceDate,
         [Description("Service type. Use \"MOT\" exactly for an MOT; otherwise e.g. \"Service\", \"Repair\".")] string type,
         [Description("Odometer at the service.")] int mileage,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Garage name (created on first use).")] string? garage = null,
         [Description("What was done.")] string? workDone = null,
         [Description("Parts replaced.")] string? partsReplaced = null,
@@ -218,7 +218,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         TaskService tasks,
         [Description("What needs doing.")] string title,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("DIY or Workshop.")] MaintenanceTaskKind kind = MaintenanceTaskKind.DIY,
         [Description("Low, Medium or High.")] Priority priority = Priority.Medium,
         [Description("Longer description.")] string? description = null,
@@ -242,7 +242,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         TaskService tasks,
         [Description("The task's id (from get_open_tasks).")] int taskId,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Completed date (yyyy-MM-dd). Omit for today.")] DateOnly? completedDate = null,
         CancellationToken cancellationToken = default)
     {
@@ -265,7 +265,7 @@ public sealed class WriteTools
         [Description("Expense category (not Fuel).")] string category,
         [Description("Amount in £.")] decimal amount,
         [Description("Date (yyyy-MM-dd).")] DateOnly date,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Sub-category.")] string? subCategory = null,
         [Description("Vendor / who was paid.")] string? vendor = null,
         [Description("Odometer at the expense, if known.")] int? mileage = null,
@@ -289,7 +289,7 @@ public sealed class WriteTools
         LogWriteService writes,
         [Description("Date (yyyy-MM-dd).")] DateOnly date,
         [Description("Odometer reading.")] int mileage,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Free-text note.")] string? notes = null,
         CancellationToken cancellationToken = default)
     {
@@ -311,7 +311,7 @@ public sealed class WriteTools
         [Description("When it was done (yyyy-MM-dd).")] DateOnly performedOn,
         [Description("The check's definition id (from get_check_status). Preferred — exact. Omit if using checkName.")] int? checkDefinitionId = null,
         [Description("The check's name, e.g. \"Engine oil level\". Used if checkDefinitionId is omitted.")] string? checkName = null,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("OK, Attention or Failed. Omit for a plain 'done, all fine'.")] CheckResult? result = null,
         [Description("Free-text note.")] string? notes = null,
         CancellationToken cancellationToken = default)
@@ -329,7 +329,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         LogWriteService writes,
         [Description("Date (yyyy-MM-dd).")] DateOnly date,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Where it was washed (created on first use).")] string? location = null,
         [Description("Wash type, e.g. \"Underbody rinse\".")] string? washType = null,
         [Description("Cost in £.")] decimal? cost = null,
@@ -352,7 +352,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         LogWriteService writes,
         [Description("Date (yyyy-MM-dd).")] DateOnly date,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Odometer, if known.")] int? mileage = null,
         [Description("Front-left pressure (PSI).")] decimal? psiFrontLeft = null,
         [Description("Front-right pressure (PSI).")] decimal? psiFrontRight = null,
@@ -382,7 +382,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         LogWriteService writes,
         [Description("Item name.")] string name,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Owned, OnOrder or ToOrder.")] EquipmentStatus status = EquipmentStatus.Owned,
         [Description("Category.")] string? category = null,
         [Description("Purchase date (yyyy-MM-dd).")] DateOnly? purchasedDate = null,
@@ -409,7 +409,7 @@ public sealed class WriteTools
         IssueService issues,
         [Description("Short title.")] string title,
         [Description("When first noted (yyyy-MM-dd).")] DateOnly firstNoted,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Low, Medium or High.")] Severity severity = Severity.Low,
         [Description("Current observation.")] string? currentObservation = null,
         [Description("What to do if it worsens.")] string? actionIfWorsens = null,
@@ -434,7 +434,7 @@ public sealed class WriteTools
         [Description("The issue's id (from get_issues).")] int issueId,
         [Description("When checked (yyyy-MM-dd).")] DateOnly lastChecked,
         [Description("What it looks like now.")] string currentObservation,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -452,7 +452,7 @@ public sealed class WriteTools
     public static async Task<McpResult<RenewalSummary>> SetInsurance(
         VehicleResolver resolver,
         VehicleUpdateService updates,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Insurer, e.g. \"Admiral\".")] string? insurer = null,
         [Description("Policy number.")] string? policyNumber = null,
         [Description("Cover start date (yyyy-MM-dd).")] DateOnly? periodStart = null,
@@ -480,7 +480,7 @@ public sealed class WriteTools
     public static async Task<McpResult<RenewalSummary>> SetRoadTax(
         VehicleResolver resolver,
         VehicleUpdateService updates,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("VED expiry / renewal date (yyyy-MM-dd) — drives the renewal countdown.")] DateOnly? vedExpiry = null,
         [Description("Annual road-tax cost in £.")] decimal? vedAnnualCost = null,
         [Description("Whether the vehicle is ULEZ compliant.")] bool? ulezCompliant = null,
@@ -503,7 +503,7 @@ public sealed class WriteTools
     public static async Task<McpResult<VehicleIdentity>> UpdateVehicleProfile(
         VehicleResolver resolver,
         VehicleUpdateService updates,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Colour.")] string? colour = null,
         [Description("VIN.")] string? vin = null,
         [Description("Body style, e.g. \"5-door SUV\".")] string? bodyStyle = null,
@@ -537,7 +537,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         VehicleUpdateService updates,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Engine oil specification, e.g. \"5W-30 ACEA A3/B4\".")] string? oilSpec = null,
         [Description("Oil capacity in litres.")] decimal? oilCapacityLitres = null,
         [Description("Coolant specification — must be OAT (red/pink) for the K-series, never IAT.")] string? coolantSpec = null,
@@ -575,7 +575,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         VehicleUpdateService updates,
         LogQueryService queries,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Tyre size, e.g. \"215/65 R16\".")] string? tyreSize = null,
         [Description("Front cold pressure (PSI), normal load.")] decimal? pressureFrontPsi = null,
         [Description("Rear cold pressure (PSI), normal load.")] decimal? pressureRearPsi = null,
@@ -612,7 +612,7 @@ public sealed class WriteTools
         AnomalyScanner scanner,
         IDerivedMetricsService metrics,
         [Description("The fill's id (from list_fuel_fillups).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Date of the fill (yyyy-MM-dd).")] DateOnly? date = null,
         [Description("Odometer at the fill.")] int? mileage = null,
         [Description("Litres pumped.")] decimal? litres = null,
@@ -673,7 +673,7 @@ public sealed class WriteTools
         FuelEntryFactory factory,
         AnomalyScanner scanner,
         [Description("The fill's id (from list_fuel_fillups).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -698,7 +698,7 @@ public sealed class WriteTools
         ServiceRecordFactory factory,
         AnomalyScanner scanner,
         [Description("The record's id (from list_service_history).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Date of the service (yyyy-MM-dd).")] DateOnly? serviceDate = null,
         [Description("Service type. \"MOT\" exactly for an MOT.")] string? type = null,
         [Description("Odometer at the service.")] int? mileage = null,
@@ -747,7 +747,7 @@ public sealed class WriteTools
         ServiceRecordFactory factory,
         AnomalyScanner scanner,
         [Description("The record's id (from list_service_history).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -771,7 +771,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         LogWriteService writes,
         [Description("The reading's id (from list_mileage).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Date (yyyy-MM-dd).")] DateOnly? date = null,
         [Description("Odometer reading.")] int? mileage = null,
         [Description("Free-text note.")] string? notes = null,
@@ -789,7 +789,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         LogWriteService writes,
         [Description("The reading's id (from list_mileage).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -804,7 +804,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         LogWriteService writes,
         [Description("The reading's id (from list_tyre_readings).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Date (yyyy-MM-dd).")] DateOnly? date = null,
         [Description("Odometer, if known.")] int? mileage = null,
         [Description("Front-left pressure (PSI).")] decimal? psiFrontLeft = null,
@@ -835,7 +835,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         LogWriteService writes,
         [Description("The reading's id (from list_tyre_readings).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -850,7 +850,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         LogWriteService writes,
         [Description("The wash's id (from list_wash_log).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Date (yyyy-MM-dd).")] DateOnly? date = null,
         [Description("Where it was washed (created on first use).")] string? location = null,
         [Description("Wash type.")] string? washType = null,
@@ -871,7 +871,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         LogWriteService writes,
         [Description("The wash's id (from list_wash_log).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -886,7 +886,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         LogWriteService writes,
         [Description("The item's id (from list_equipment).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Item name.")] string? name = null,
         [Description("Owned, OnOrder or ToOrder.")] EquipmentStatus? status = null,
         [Description("Category.")] string? category = null,
@@ -910,7 +910,7 @@ public sealed class WriteTools
         VehicleResolver resolver,
         LogWriteService writes,
         [Description("The item's id (from list_equipment).")] int id,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);

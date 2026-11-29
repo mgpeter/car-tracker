@@ -24,7 +24,7 @@ public sealed class SummaryReadTools
     public static async Task<McpResult<ReminderList>> GetDueItems(
         VehicleResolver resolver,
         IDerivedMetricsService metrics,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("Include amber/soon items that are not yet firing.")] bool includeQuiet = false,
         CancellationToken cancellationToken = default)
     {
@@ -50,7 +50,7 @@ public sealed class SummaryReadTools
     public static async Task<McpResult<VehicleOverview>> GetVehicleSummary(
         VehicleResolver resolver,
         IDerivedMetricsService metrics,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -72,7 +72,7 @@ public sealed class SummaryReadTools
     public static async Task<McpResult<FuelStatus>> GetFuelStatus(
         VehicleResolver resolver,
         IDerivedMetricsService metrics,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -93,7 +93,7 @@ public sealed class SummaryReadTools
     public static async Task<McpResult<SpendSummary>> GetSpendSummary(
         VehicleResolver resolver,
         IDerivedMetricsService metrics,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -113,7 +113,7 @@ public sealed class SummaryReadTools
     public static async Task<McpResult<CheckStatusSummary>> GetCheckStatus(
         VehicleResolver resolver,
         IDerivedMetricsService metrics,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         CancellationToken cancellationToken = default)
     {
         var v = await ToolHelpers.ResolveVehicleAsync(resolver, vehicle, cancellationToken);
@@ -134,7 +134,7 @@ public sealed class SummaryReadTools
     public static async Task<McpResult<BudgetSummary>> GetBudget(
         VehicleResolver resolver,
         IDerivedMetricsService metrics,
-        [Description("Registration or id. Omit for the default vehicle.")] string? vehicle = null,
+        [Description("Registration or id. Omit for the car on screen (in-app chat) or the default vehicle.")] string? vehicle = null,
         [Description("CalendarYear, Rolling12Months or SincePurchase. Defaults to CalendarYear.")] BudgetPeriod period = BudgetPeriod.CalendarYear,
         CancellationToken cancellationToken = default)
     {

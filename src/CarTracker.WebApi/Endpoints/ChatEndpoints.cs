@@ -1,6 +1,7 @@
 using System.Text.Json;
 using CarTracker.Chat;
 using CarTracker.Data;
+using CarTracker.Domain;
 using CarTracker.ModelContextProtocol;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.Extensions.AI;
@@ -253,6 +254,10 @@ public static class ChatEndpoints
         IServiceProvider services,
         CancellationToken cancellationToken)
     {
+        // A tool call that leaves out `vehicle` means the car on screen, for this turn and for a resumed one
+        // (the pending record keeps the vehicle the drafts were made on).
+        services.GetRequiredService<ScreenVehicle>().Set(vehicle);
+
         // Opened inside the try, not before it: answering a suspension that is not in the transcript throws
         // where the call is made rather than on the first MoveNext, and a stale tab is a 409 rather than an
         // unhandled exception.

@@ -156,10 +156,13 @@ public sealed class FilingOfferTests(PostgresFixture postgres) : IAsyncLifetime,
         int? issueId = null,
         int? attachment = null,
         IAccountEntitlements? plan = null,
-        string? origin = "https://cambelt.app")
+        string? origin = "https://cambelt.app",
+        string? screen = null)
     {
         await using var context = NewContext(_owner);
-        var resolver = new VehicleResolver(context, new VehicleMetricsLoader(context));
+        var onScreen = new ScreenVehicle();
+        onScreen.Set(screen);
+        var resolver = new VehicleResolver(context, new VehicleMetricsLoader(context), onScreen);
         var documents = new DocumentService(context, new DocumentStore(new DocumentStorageOptions(_root)), plan ?? TestEntitlements.Pro);
 
         return await FilingTools.OfferToFile(
@@ -204,6 +207,49 @@ public sealed class FilingOfferTests(PostgresFixture postgres) : IAsyncLifetime,
         }
 
         Assert.Equal(before, await CountEveryTableAsync());
+    }
+
+    [Fact]
+    public async Task An_omitted_vehicle_files_to_the_car_on_screen_in_the_chat()
+    {
+        // Seen on cambelt.app: a photo sent from the second car's chat was first offered to the default car.
+        var offer = (await OfferAsync(DocumentType.CarPhoto, "Side view", screen: "FO02 BBB")).Data;
+
+        Assert.Equal("FO02 BBB", offer.Registration);
+    }
+
+    [Fact]
+    public async Task The_car_on_screen_matches_however_its_plate_is_spaced()
+    {
+        var offer = (await OfferAsync(DocumentType.CarPhoto, "Side view", screen: "fo02bbb")).Data;
+
+        Assert.Equal("FO02 BBB", offer.Registration);
+    }
+
+    [Fact]
+    public async Task With_no_car_on_screen_an_omitted_vehicle_is_the_default()
+    {
+        var offer = (await OfferAsync(DocumentType.CarPhoto, "Side view", screen: null)).Data;
+
+        Assert.Equal("FO01 AAA", offer.Registration);
+    }
+
+    [Fact]
+    public async Task A_named_vehicle_wins_over_the_car_on_screen()
+    {
+        var offer = (await OfferAsync(DocumentType.CarPhoto, "Side view", vehicle: "FO01 AAA", screen: "FO02 BBB")).Data;
+
+        Assert.Equal("FO01 AAA", offer.Registration);
+    }
+
+    [Fact]
+    public async Task A_car_on_screen_outside_the_garage_falls_back_to_the_default()
+    {
+        // The screen value comes from the client, so it is resolved through the owner filter like any other
+        // plate. Another owner's car is never chosen; the owner's default is, as if nothing were on screen.
+        var offer = (await OfferAsync(DocumentType.CarPhoto, "Side view", screen: "FO03 ZZZ")).Data;
+
+        Assert.Equal("FO01 AAA", offer.Registration);
     }
 
     [Fact]

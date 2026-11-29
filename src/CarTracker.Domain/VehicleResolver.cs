@@ -5,7 +5,8 @@ namespace CarTracker.Domain;
 
 /// <summary>
 /// Resolves an MCP tool's optional <c>vehicle</c> argument (a registration or an id) to a vehicle, falling back
-/// to the default vehicle when it is omitted (DEC-007). An unknown value is <c>null</c> — a tool turns that into
+/// to the car on screen in the chat (<see cref="ScreenVehicle"/>) and then the default vehicle when it is omitted
+/// (DEC-007). An unknown value is <c>null</c> — a tool turns that into
 /// an error, never a guess (README §5.2).
 /// </summary>
 /// <remarks>
@@ -14,10 +15,23 @@ namespace CarTracker.Domain;
 /// the same <c>upper(replace(registration,' ',''))</c> normalisation the database's generated column applies, so
 /// "BT53 AKJ" and "bt53akj" resolve to one car exactly as every screen does.
 /// </remarks>
-public sealed class VehicleResolver(CarTrackerDbContext context, IVehicleMetricsLoader loader)
+public sealed class VehicleResolver(
+    CarTrackerDbContext context,
+    IVehicleMetricsLoader loader,
+    ScreenVehicle? screen = null)
 {
     public async Task<VehicleRef?> ResolveAsync(string? vehicle, CancellationToken cancellationToken = default)
     {
+        // Omitted in the chat: the car on screen, when it is one of the owner's (ScreenVehicle).
+        if (string.IsNullOrWhiteSpace(vehicle) && screen?.Registration is { } onScreen)
+        {
+            var normalizedScreen = Normalize(onScreen);
+            if (await FindAsync(v => EF.Property<string>(v, "RegistrationNormalized") == normalizedScreen, cancellationToken) is { } shown)
+            {
+                return shown;
+            }
+        }
+
         // Omitted → the default vehicle. ListVehicleIdsAsync yields the default first (DEC-007).
         if (string.IsNullOrWhiteSpace(vehicle))
         {
