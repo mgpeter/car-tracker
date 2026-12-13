@@ -1,8 +1,12 @@
+---
+status: done
+status_updated: 2026-12-13
+completed: 2026-08-07
+---
 # Spec Requirements Document
 
 > Spec: Documents - upload, tag, link, photo baselines
 > Created: 2026-07-16
-> Status: Complete (2026-08-07)
 
 ## Overview
 

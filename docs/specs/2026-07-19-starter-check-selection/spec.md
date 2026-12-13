@@ -1,8 +1,12 @@
+---
+status: done
+status_updated: 2026-12-13
+completed: 2026-07-19
+---
 # Spec Requirements Document
 
 > Spec: Starter-Check Selection on Add-Car
 > Created: 2026-07-19
-> Status: Complete (2026-07-19)
 
 ## Overview
 

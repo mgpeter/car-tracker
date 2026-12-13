@@ -1,8 +1,11 @@
+---
+status: planning
+status_updated: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Green-Lane Trips - the outing log the visual identity implies
 > Created: 2026-07-16
-> Status: Planning
 
 ## Overview
 

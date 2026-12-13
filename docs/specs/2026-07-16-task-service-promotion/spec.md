@@ -1,8 +1,11 @@
+---
+status: done
+status_updated: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Promote a Task to a Service Record
 > Created: 2026-07-16
-> Status: Complete
 
 ## Overview
 

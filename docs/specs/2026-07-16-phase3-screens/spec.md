@@ -1,8 +1,11 @@
+---
+status: done
+status_updated: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Phase 3 Screens - Tasks, Issues, Tyres, Wash, Budget, Equipment, Vehicle Info
 > Created: 2026-07-16
-> Status: Complete
 
 > **Written after the fact.** These seven screens and their API were built straight from the roadmap in one
 > session, before this spec existed, to answer "get all the designed screens covered". This document is the

@@ -1,8 +1,14 @@
+---
+status: done
+status_note: "shipped 2026-08-23; migrated from legacy status line"
+status_updated: 2026-12-13
+completed: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Cambelt on Azure - a name, an address, and a box that can be rebuilt
 > Created: 2026-08-11
-> Status: **Complete (2026-08-23), and half of it left the repository on the way.** Task 1, the rename, landed
+> History: **Complete (2026-08-23), and half of it left the repository on the way.** Task 1, the rename, landed
 > 2026-08-17. On 2026-08-18 the **VM, the Bicep, the reverse proxy, the PostgreSQL server and the off-site
 > backup pull moved to a separate hosting repository** (DEC-020): the same box runs several unrelated side
 > projects, so those are host concerns with more than one consumer. What stayed was the app's side of the

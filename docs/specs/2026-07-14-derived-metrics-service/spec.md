@@ -1,8 +1,11 @@
+---
+status: done
+status_updated: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Derived Metrics Service
 > Created: 2026-07-14
-> Status: Complete
 
 ## Overview
 

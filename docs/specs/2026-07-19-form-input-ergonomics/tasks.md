@@ -1,6 +1,6 @@
 # Spec Tasks
 
-> Status: Complete (2026-07-19). 395 front-end tests; validation inline on all sheets, date defaults +
+> History: Complete (2026-07-19). 395 front-end tests; validation inline on all sheets, date defaults +
 > quick-fill on every date field, comboboxes on every place field. Verified in Chrome (light + dark).
 
 ## Tasks

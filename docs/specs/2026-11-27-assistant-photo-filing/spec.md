@@ -1,8 +1,14 @@
+---
+status: in-progress
+status_note: "migrated from legacy In progress line"
+status_updated: 2026-12-13
+started: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Assistant photo filing
 > Created: 2026-11-27
-> Status: In progress. Tasks 1-4 and 5.1-5.5 shipped 2026-11-27 in `0.32.0`, and `/file` keeps the app shell
+> History: In progress. Tasks 1-4 and 5.1-5.5 shipped 2026-11-27 in `0.32.0`, and `/file` keeps the app shell
 > since `0.32.2` (task 7). Deliverable 3's link was checked by hand on localhost the same day, and deliverables
 > 1 and 2 on cambelt.app on 2026-11-28. Follow-up task 6 (audit `offer_to_file` over MCP) and tasks 8-10 from
 > the production run done 2026-11-29 in `0.33.0`-`0.33.3`. Open: the rest of 5.6 (a real MCP client and a read-scope
