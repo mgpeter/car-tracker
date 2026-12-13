@@ -920,6 +920,20 @@ Documents with the upload sheet filled in.
 
 **474 Domain, 428 Data, 79 Chat, 886 front-end.**
 
+**The retired `Photo` document type is accepted again (2026-12-13, `0.33.4`).** Follow-up task 7 of
+`docs/specs/2026-11-27-photo-gallery-document-categories/`, reversing assumption A2. An upload whose `type` field
+is `Photo` and a document PATCH with `"type": "Photo"` now store `ConditionPhoto` instead of answering 400. The
+alias is read-only: `Photo` is not an enum member, responses say `ConditionPhoto`, and the contract lists that name
+alone with a line in the two operations' descriptions.
+
+- **A converter on one property blanked it in the contract.** `DocumentTypeAliasJsonConverter` sits on
+  `DocumentPatch.Type` only (registering it on the options would have replaced the enum schema everywhere), and
+  the OpenAPI generator still emitted that property as `{}`, the same failure the decimal rounding converter
+  met. `DocumentTypeAliasSchemaTransformer` puts back `oneOf [null, $ref DocumentType]` through
+  `GetOrCreateSchemaAsync`; a hand-built `OpenApiSchemaReference` was inlined as a literal enum instead. It
+  matches the `JsonConverter` attribute, because `CustomConverter` on a nullable property is the wrapper
+  System.Text.Json builds around it.
+
 **The product is Cambelt; the code is still CarTracker (2026-08-17).** Task 1 of
 `docs/specs/2026-08-11-cambelt-azure-deployment/` - the rename half, ahead of the Azure host it is named for.
 **Nothing internal moved and that is the decision, not an omission**: the nine `CarTracker.*` namespaces, the

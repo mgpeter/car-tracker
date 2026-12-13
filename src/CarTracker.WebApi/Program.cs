@@ -313,6 +313,7 @@ builder.Services.AddOpenApi(options =>
 {
     options.AddDocumentTransformer<ApiKeySecuritySchemeTransformer>();
     options.AddSchemaTransformer<NumericTypeSchemaTransformer>();
+    options.AddSchemaTransformer<DocumentTypeAliasSchemaTransformer>();
 
     // The version of the CONTRACT, which is v1 and has not changed - deliberately not the release number,
     // which is a different fact about a different thing. The generator emits a constant 1.0.0 here and

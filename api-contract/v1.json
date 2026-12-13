@@ -3520,6 +3520,7 @@
           "Documents"
         ],
         "summary": "Files a PDF or photo, tagging it and optionally attaching it to one record.",
+        "description": "multipart/form-data: a 'file' part and a 'type' field naming a DocumentType. The retired name 'Photo' is still accepted and filed as ConditionPhoto.",
         "operationId": "UploadDocument",
         "parameters": [
           {
@@ -3687,6 +3688,7 @@
           "Documents"
         ],
         "summary": "Re-tags a document — its type, title, date, notes and which record it attaches to.",
+        "description": "'type' names a DocumentType. The retired name 'Photo' is still accepted and stored as ConditionPhoto; responses only ever say ConditionPhoto.",
         "operationId": "UpdateDocument",
         "parameters": [
           {

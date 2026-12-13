@@ -1,5 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using CarTracker.Domain;
 using CarTracker.Domain.Accounts;
 using CarTracker.Domain.Documents;
@@ -306,6 +308,88 @@ public sealed class DocumentTests(PostgresFixture postgres) : IAsyncLifetime, ID
         // would be no way to say "attached to nothing".
         var cleared = await NewDocuments(context).UpdateAsync(vehicleId, id, new DocumentPatch(ClearLink: true));
         Assert.Null(cleared.Value!.LinkedTo);
+    }
+
+    // ---- the "Photo" alias ----------------------------------------------------------------------------------
+
+    /// <summary>The web API's JSON settings: web defaults with enums as strings (Program.cs).</summary>
+    private static readonly JsonSerializerOptions ApiJson =
+        new(JsonSerializerDefaults.Web) { Converters = { new JsonStringEnumConverter() } };
+
+    [Fact]
+    public async Task An_upload_typed_Photo_is_filed_as_a_condition_photo()
+    {
+        await using var context = NewContext();
+        var vehicleId = await NewVehicleAsync(context, "DOC 040");
+
+        // The form value the upload endpoint parses. "Photo" was the name before the rename to ConditionPhoto,
+        // and a client that still sends it is mapped rather than refused.
+        Assert.True(DocumentTypeNames.TryParse("Photo", out var type));
+        var filed = await FileAsync(context, vehicleId, "old client photo", "Offside sill", type, "image/jpeg");
+        Assert.Equal(WriteStatus.Created, filed.Status);
+
+        await using var reader = NewContext();
+        var stored = await reader.Documents.SingleAsync(d => d.Id == filed.Value!.Id);
+        Assert.Equal(DocumentType.ConditionPhoto, stored.Type);
+    }
+
+    [Fact]
+    public void Upload_type_names_keep_their_case_insensitive_parsing_and_refuse_unknown_names()
+    {
+        Assert.True(DocumentTypeNames.TryParse("photo", out var lower));
+        Assert.Equal(DocumentType.ConditionPhoto, lower);
+        Assert.True(DocumentTypeNames.TryParse("ConditionPhoto", out var current));
+        Assert.Equal(DocumentType.ConditionPhoto, current);
+        Assert.True(DocumentTypeNames.TryParse("carphoto", out var car));
+        Assert.Equal(DocumentType.CarPhoto, car);
+
+        // The endpoint answers 400 when this is false.
+        Assert.False(DocumentTypeNames.TryParse("Snapshot", out _));
+        Assert.False(DocumentTypeNames.TryParse("", out _));
+        Assert.False(DocumentTypeNames.TryParse(null, out _));
+    }
+
+    [Fact]
+    public async Task A_patch_typed_Photo_stores_a_condition_photo()
+    {
+        await using var context = NewContext();
+        var vehicleId = await NewVehicleAsync(context, "DOC 041");
+        var filed = await FileAsync(context, vehicleId, "front three-quarter", "Front", DocumentType.CarPhoto, "image/jpeg");
+
+        var patch = JsonSerializer.Deserialize<DocumentPatch>("""{ "type": "Photo" }""", ApiJson)!;
+        Assert.Equal(DocumentType.ConditionPhoto, patch.Type);
+
+        var updated = await NewDocuments(context).UpdateAsync(vehicleId, filed.Value!.Id, patch);
+        Assert.Equal(WriteStatus.Updated, updated.Status);
+
+        await using var reader = NewContext();
+        var stored = await reader.Documents.SingleAsync(d => d.Id == filed.Value!.Id);
+        Assert.Equal(DocumentType.ConditionPhoto, stored.Type);
+    }
+
+    [Fact]
+    public void A_patch_keeps_every_other_type_name_and_still_refuses_an_unknown_one()
+    {
+        Assert.Equal(DocumentType.CarPhoto,
+            JsonSerializer.Deserialize<DocumentPatch>("""{ "type": "CarPhoto" }""", ApiJson)!.Type);
+        Assert.Equal(DocumentType.ConditionPhoto,
+            JsonSerializer.Deserialize<DocumentPatch>("""{ "type": "ConditionPhoto" }""", ApiJson)!.Type);
+        Assert.Null(JsonSerializer.Deserialize<DocumentPatch>("""{ "type": null }""", ApiJson)!.Type);
+        Assert.Null(JsonSerializer.Deserialize<DocumentPatch>("""{ "title": "Front" }""", ApiJson)!.Type);
+
+        // A JsonException is what minimal APIs answer with a 400.
+        Assert.Throws<JsonException>(() =>
+            JsonSerializer.Deserialize<DocumentPatch>("""{ "type": "Snapshot" }""", ApiJson));
+    }
+
+    [Fact]
+    public void The_alias_is_not_a_member_name_so_the_contract_keeps_one_name()
+    {
+        Assert.DoesNotContain("Photo", Enum.GetNames<DocumentType>());
+
+        // Written back under its one documented name, never the alias.
+        var json = JsonSerializer.Serialize(new DocumentPatch(Type: DocumentType.ConditionPhoto), ApiJson);
+        Assert.Contains("\"type\":\"ConditionPhoto\"", json);
     }
 
     // ---- delete -------------------------------------------------------------------------------------------

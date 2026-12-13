@@ -37,6 +37,9 @@ public static class DocumentEndpoints
         group.MapPost("/", UploadDocumentAsync)
             .WithName("UploadDocument")
             .WithSummary("Files a PDF or photo, tagging it and optionally attaching it to one record.")
+            .WithDescription(
+                "multipart/form-data: a 'file' part and a 'type' field naming a DocumentType. The retired name "
+                + "'Photo' is still accepted and filed as ConditionPhoto.")
             .DisableAntiforgery();
 
         group.MapPost("/{id:int}/renditions", AddRenditionsAsync)
@@ -52,7 +55,10 @@ public static class DocumentEndpoints
 
         group.MapPatch("/{id:int}", UpdateDocumentAsync)
             .WithName("UpdateDocument")
-            .WithSummary("Re-tags a document — its type, title, date, notes and which record it attaches to.");
+            .WithSummary("Re-tags a document — its type, title, date, notes and which record it attaches to.")
+            .WithDescription(
+                "'type' names a DocumentType. The retired name 'Photo' is still accepted and stored as "
+                + "ConditionPhoto; responses only ever say ConditionPhoto.");
 
         group.MapDelete("/{id:int}", DeleteDocumentAsync)
             .WithName("DeleteDocument")
@@ -138,7 +144,8 @@ public static class DocumentEndpoints
                 + $"{string.Join(", ", DocumentStore.AllowedContentTypes.Keys)}.");
         }
 
-        if (!Enum.TryParse<DocumentType>(form["type"], ignoreCase: true, out var type))
+        // DocumentTypeNames also reads the retired "Photo" as ConditionPhoto, for a client from before the rename.
+        if (!DocumentTypeNames.TryParse(form["type"], out var type))
             return Problem($"'{form["type"]}' is not a document type.");
 
         // Asked before a byte is streamed, which is the point of asking it here rather than letting RecordAsync

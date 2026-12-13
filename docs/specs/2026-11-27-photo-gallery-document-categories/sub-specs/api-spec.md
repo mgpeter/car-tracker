@@ -67,8 +67,9 @@ unknown vehicle.
 
 - `DocumentType`: `Photo` renamed `ConditionPhoto`; adds `BillOfSale`, `RoadTax`, `Breakdown`,
   `ServiceInvoice`, `PartsReceipt`, `Warranty`, `WorkshopManual`, `Diagram`, `CarPhoto`.
-  **BREAKING CHANGE** for any client sending `"Photo"`. The web client is the only consumer today: no MCP or chat
-  tool touches documents yet.
+  The retired name `"Photo"` is still accepted as an alias for `ConditionPhoto`: the upload form's `type` field
+  and the document PATCH's `type` both read it as `ConditionPhoto`. The contract and the generated client list
+  `ConditionPhoto` only, the two operations' descriptions mention the alias, and responses never write `Photo`.
 - New enums `DocumentGroup` and `DocumentKind`; new record `DocumentTypeInfo`.
 - `DocumentItem` adds `kind`, `group`, `hasThumbnail`, `hasDisplay`, `width`, `height`.
 - `VehicleDetail` and the garage card summary add `coverPhotoId`.

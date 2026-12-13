@@ -1,3 +1,6 @@
+using System.Text.Json.Serialization;
+using CarTracker.Shared.Serialization;
+
 namespace CarTracker.Shared.Logs;
 
 /// <summary>
@@ -70,8 +73,12 @@ public sealed record DocumentLog(
 /// fields already means "leave it alone" — without this there would be no way to express "attached to nothing",
 /// the same reason the vehicle patch clears fields through a separate <c>Clear</c> list.
 /// </param>
+/// <param name="Type">
+/// The new category. The retired name <c>"Photo"</c> is read as <c>ConditionPhoto</c>
+/// (<see cref="DocumentTypeAliasJsonConverter"/>); the contract documents <c>ConditionPhoto</c> only.
+/// </param>
 public sealed record DocumentPatch(
-    DocumentType? Type = null,
+    [property: JsonConverter(typeof(DocumentTypeAliasJsonConverter))] DocumentType? Type = null,
     string? Title = null,
     DateOnly? DocumentDate = null,
     int? ServiceRecordId = null,
