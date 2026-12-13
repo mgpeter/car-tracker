@@ -14,5 +14,6 @@
     <Project Path="tests/CarTracker.Data.Tests/CarTracker.Data.Tests.csproj" />
     <Project Path="tests/CarTracker.Chat.Tests/CarTracker.Chat.Tests.csproj" />
     <Project Path="tests/CarTracker.Domain.Tests/CarTracker.Domain.Tests.csproj" />
+    <Project Path="tests/CarTracker.Gateway.Tests/CarTracker.Gateway.Tests.csproj" />
   </Folder>
 </Solution>

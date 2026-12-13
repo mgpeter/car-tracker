@@ -1,8 +1,8 @@
 ---
-status: in-progress
-status_note: "migrated from legacy In progress line"
+status: done
 status_updated: 2026-12-13
 started: 2026-12-13
+completed: 2026-12-13
 ---
 # Spec Requirements Document
 

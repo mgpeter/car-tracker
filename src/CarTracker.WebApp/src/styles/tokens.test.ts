@@ -321,3 +321,37 @@ describe('theme-independent colours stay on theme-independent surfaces', () => {
     expect(stale, `allow-list entries for selectors that no longer exist: ${stale.join(', ')}`).toEqual([])
   })
 })
+
+/**
+ * The legal documents in both themes (privacy-cookies-and-terms 6.2, assumed: A1).
+ *
+ * The by-hand pass would have read /privacy, /cookies and /terms in light and in dark. jsdom paints nothing,
+ * so `legal.journeys.test.tsx` holds the part it can (the theme lands on <html> and axe passes in each), and
+ * this holds the rest from source: every colour the `.legal` rules use is a token the dark blocks re-declare,
+ * so no line of a document keeps a light-theme value on a dark page. Fonts are not colours and do not theme.
+ */
+describe('the legal documents theme', () => {
+  const FONTS = new Set(['--disp', '--body', '--mono'])
+
+  it('use only tokens that both dark blocks re-declare, and no colour literal', async () => {
+    const tokens = await readFile(TOKENS, 'utf8')
+    const darkBlock = tokens.slice(tokens.indexOf(":root[data-theme='dark']"))
+    const dark = new Set([...darkBlock.slice(0, darkBlock.indexOf('}')).matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))
+
+    const css = await readFile(join(SRC, 'styles/components.css'), 'utf8')
+    const rules = [...css.matchAll(/\n(\.legal[^{]*)\{([^}]*)\}/g)].map((m) => ({ selector: m[1]!.trim(), body: m[2]! }))
+    expect(rules.length, 'the .legal rules must exist for this guard to mean anything').toBeGreaterThan(5)
+
+    const used = new Set<string>()
+    for (const { selector, body } of rules) {
+      expect(body, `${selector} names a colour literally`).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i)
+      for (const m of body.matchAll(/var\((--[\w-]+)\)/g)) used.add(m[1]!)
+    }
+
+    expect(used.size).toBeGreaterThan(0)
+    for (const token of used) {
+      if (FONTS.has(token)) continue
+      expect(dark.has(token), `${token} is used on a legal page and has no dark value`).toBe(true)
+    }
+  })
+})
