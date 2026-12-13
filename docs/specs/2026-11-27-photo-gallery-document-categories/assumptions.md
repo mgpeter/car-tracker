@@ -216,3 +216,12 @@
 - **Why:** It is the only reading that satisfies the per-file default, and photos picked together are often from different days.
 - **Touches:** src/CarTracker.WebApp/src/screens/documents/UploadSheet.tsx
 - **If wrong:** Replace the per-row date inputs with one shared date field defaulting to the first file's day (small).
+
+## A25 · accepted · low
+- **Batch:** 2026-12-13-close-in-progress
+- **Task:** 7.2
+- **Question:** Where does "note the alias in the contract description" go, and how is the PATCH alias read without changing the documented schema?
+- **Assumed:** An operation `description` on `UploadDocument` and `UpdateDocument` names the alias (additive diff in `api-contract/v1.json`). The PATCH reads it through `DocumentTypeAliasJsonConverter` on `DocumentPatch.Type` only, and `DocumentTypeAliasSchemaTransformer` restores that property's `oneOf [null, $ref DocumentType]`, which the converter otherwise blanks to `{}`. The alias is accepted case-insensitively, like the other names.
+- **Why:** Operation descriptions are the one place both endpoints show in Scalar and the generated client without adding "Photo" to the enum. A property-level converter keeps every response's enum schema untouched; the transformer keeps the contract byte-identical apart from the two descriptions.
+- **Touches:** src/CarTracker.WebApi/Endpoints/DocumentEndpoints.cs, src/CarTracker.Shared/Serialization/DocumentTypeAliasJsonConverter.cs, src/CarTracker.WebApi/OpenApi/DocumentTypeAliasSchemaTransformer.cs, api-contract/v1.json
+- **If wrong:** Move the note to a property description on `DocumentPatch.type`, or drop it (small).

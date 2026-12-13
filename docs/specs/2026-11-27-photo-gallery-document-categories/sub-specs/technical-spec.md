@@ -23,7 +23,9 @@ one plan allowance, one delete path, and the shared host's backup contract (`BLO
 | Other | `Other` |
 
 - `Photo` is renamed `ConditionPhoto` and keeps its numeric value (5). The rest keep theirs; new members take
-  8 onwards. Stored values are strings, so only the rename touches data.
+  8 onwards. Stored values are strings, so only the rename touches data. A client that still sends `"Photo"` is
+  read as `ConditionPhoto` (`DocumentTypeNames` for the upload form, `DocumentTypeAliasJsonConverter` on
+  `DocumentPatch.Type`); `Photo` is not an enum member, so the contract keeps one name.
 - Existing `Photo` rows become `ConditionPhoto`, because the current screen already presents every unlinked
   photo as the condition baseline. The owner can re-tag any of them as `CarPhoto`.
 - `Receipt` stays as the general receipt. `Manual` stays as the owner's handbook.

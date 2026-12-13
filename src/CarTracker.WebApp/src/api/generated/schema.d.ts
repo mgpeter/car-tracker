@@ -738,7 +738,10 @@ export interface paths {
         /** Filed documents, split into papers and photos. Metadata only — the bytes are a separate GET. */
         get: operations["GetDocuments"];
         put?: never;
-        /** Files a PDF or photo, tagging it and optionally attaching it to one record. */
+        /**
+         * Files a PDF or photo, tagging it and optionally attaching it to one record.
+         * @description multipart/form-data: a 'file' part and a 'type' field naming a DocumentType. The retired name 'Photo' is still accepted and filed as ConditionPhoto.
+         */
         post: operations["UploadDocument"];
         delete?: never;
         options?: never;
@@ -794,7 +797,10 @@ export interface paths {
         delete: operations["DeleteDocument"];
         options?: never;
         head?: never;
-        /** Re-tags a document — its type, title, date, notes and which record it attaches to. */
+        /**
+         * Re-tags a document — its type, title, date, notes and which record it attaches to.
+         * @description 'type' names a DocumentType. The retired name 'Photo' is still accepted and stored as ConditionPhoto; responses only ever say ConditionPhoto.
+         */
         patch: operations["UpdateDocument"];
         trace?: never;
     };
