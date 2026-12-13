@@ -41,8 +41,9 @@ dotnet ef database update --project src/CarTracker.Data   # honours CARTRACKER_C
 ```
 
 Tests run against **real PostgreSQL with migrations applied**, never the in-memory provider (it ignores column
-types, check constraints and FK behaviour). There is no `CarTracker.WebApi.Tests` project, so rules worth
-testing live in the domain.
+types, check constraints and FK behaviour). Rules worth testing still live in the domain. For HTTP-level checks,
+`Data.Tests` hosts the real WebApi with `WebApplicationFactory<Program>` (`McpHttpEndpointTests`,
+`MetaLegalEndpointTests`), and `Gateway.Tests` hosts the Gateway on a TestServer without Docker.
 
 ## Versioning and release
 
