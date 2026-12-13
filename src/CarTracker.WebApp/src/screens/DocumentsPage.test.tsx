@@ -294,6 +294,27 @@ describe('arriving from a filing link', () => {
     expect(within(sheet).getByText(/→ expense/)).toBeInTheDocument()
   })
 
+  it('opens an MOT link set to MOT, titled and dated, and saving posts it with no link', async () => {
+    mockApi()
+    renderPage('/bt53akj/documents?file=1&type=MOT&title=MOT+pass+8+Jul+2026&date=2026-07-08')
+
+    const sheet = await screen.findByRole('dialog', { name: 'Upload a document' })
+    await waitFor(() => expect(within(sheet).getByRole('combobox', { name: 'Category' })).toHaveValue('MOT'))
+    expect(within(sheet).getByRole('textbox', { name: 'Title' })).toHaveValue('MOT pass 8 Jul 2026')
+    expect(within(sheet).getByLabelText('Dated')).toHaveValue('2026-07-08')
+    fireEvent.change(within(sheet).getByLabelText('File'), {
+      target: { files: [new File(['%PDF'], 'mot.pdf', { type: 'application/pdf' })] },
+    })
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Upload' }))
+
+    await waitFor(() => expect(calls.some((c) => c.init?.method === 'POST')).toBe(true))
+    const body = calls.find((c) => c.init?.method === 'POST')!.init!.body as FormData
+    expect(body.get('type')).toBe('MOT')
+    expect(body.get('title')).toBe('MOT pass 8 Jul 2026')
+    expect(body.get('documentDate')).toBe('2026-07-08')
+    for (const key of ['serviceRecordId', 'expenseEntryId', 'issueId']) expect(body.get(key)).toBeNull()
+  })
+
   it('removes the query when the sheet closes', async () => {
     mockApi()
     renderPage(PREFILL)

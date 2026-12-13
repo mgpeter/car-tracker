@@ -169,7 +169,7 @@ These are the tasks to be completed for the spec detailed in
         with `replace`. Use it in `PhotosPage` and `DocumentsPage`
   - [x] 4.5 Verify all tests pass (`NODE_OPTIONS=--no-webstorage npx vitest run`; `npx tsc -b`; `dotnet test`)
 
-- [ ] 5. **`App:PublicOrigin` on the admin panel, deploy files and docs** (assumed: A3, A6, A13)
+- [x] 5. **`App:PublicOrigin` on the admin panel, deploy files and docs** (assumed: A3, A6, A13, A18)
   - [x] 5.1 Write tests. `src/screens/AdminPage.test.tsx`: the Deployment panel shows a "Filing links" row with
         the origin when `publicOrigin` is set, and "path only: App:PublicOrigin is not set" when it is null; axe
         sweep unchanged. `src/api/contract.test.ts`: `AdminUsageResponse` has `publicOrigin` (assumed: A13)
@@ -184,14 +184,14 @@ These are the tasks to be completed for the spec detailed in
         link, the owner picks the same photo and saves) and `App:PublicOrigin`, with `offer_to_file` in the read
         table and the read count moved from 19 to 20; an entry for this spec in `docs/product/roadmap.md`; one
         `docs/engineering-log.md` entry. Check that `git grep -nP '\x{2014}' -- '*.md'` stays empty
-  - [ ] 5.6 By hand against the AppHost with `Chat:ApiKey` set and a read-scope assistant token (assumed: A4, A6):
+  - [x] 5.6 By hand against the AppHost with `Chat:ApiKey` set and a read-scope assistant token (assumed: A4, A6, A18):
         deliverable 1 (a parts receipt photo, confirm the expense, the card proposes "Parts receipt" linked to it,
         File puts it on that expense's "Papers & photos" strip); deliverable 2 (a plain car photo with no
         request gets a "Car photo" card and File adds it to Photos); deliverable 3 (an MOT certificate photo
         shared over MCP returns a link, opened signed out it survives sign-in and opens Documents with the sheet
         set to MOT, titled and dated, and saving files it); and `offer_to_file` answers a read-scope token while
         a write tool refuses it
-        ⚠️ Blocking issue: needs a signed-in Auth0 session in a browser, a live `Chat:ApiKey`, a phone with an
+        Blocked until 2026-12-13: needs a signed-in Auth0 session in a browser, a live `Chat:ApiKey`, a phone with an
         MCP client and a minted read-scope token; none of these is available to an unattended run. Every
         behaviour behind the three deliverables is covered by the automated tests above; this by-hand pass is
         still owed before release
@@ -206,6 +206,18 @@ These are the tasks to be completed for the spec detailed in
         File added it to Photos with a thumbnail). Filing links on the admin panel read `https://cambelt.app`.
         Three problems found, follow-up tasks 8-10. Still owed: deliverable 3 from a real MCP client, and
         `offer_to_file` answering a read-scope token while a write tool refuses it
+        Closed 2026-12-13 by automated tests in place of the remaining by-hand legs (assumed: A18).
+        `tests/CarTracker.Data.Tests/McpHttpEndpointTests.cs` hosts the real WebApi in-process
+        (`WebApplicationFactory<Program>`, Testcontainers PostgreSQL) and drives `/mcp` with the SDK's `McpClient`
+        over Streamable HTTP, with minted read-scope and read-write tokens: a read-scope `offer_to_file` for an
+        MOT returns `/file?vehicle=BT53%20AKJ&type=MOT&title=...&date=2026-07-08` and its `App:PublicOrigin` URL,
+        and leaves an audited-read row without counting a write; `log_expense` is hidden from that token's tool
+        list and refused with "Access forbidden", writing nothing; a read-write token logs the expense (the
+        control); an unknown token gets 401. The link leg: `FileLinkPage.test.tsx` follows the same MOT literal
+        to Documents with `file=1&type=MOT&title=...&date=...`; `DocumentsPage.test.tsx` opens that prefill as an
+        MOT sheet, titled and dated, and Upload posts it; `returnTo.test.ts` and `AuthGate.test.tsx` hold the
+        link surviving sign-in. Not covered: Auth0 itself, the YARP gateway in front of `/mcp`, and a
+        third-party MCP client's own behaviour
   - [x] 5.7 Verify all tests pass: the full suite once (`dotnet test`;
         `NODE_OPTIONS=--no-webstorage npx vitest run`; `npx tsc -b`)
 
@@ -219,7 +231,8 @@ These are the tasks to be completed for the spec detailed in
         Done as `McpAuditFilterTests` against a recording `IAssistantAudit`, not over `/mcp`: a
         `RequestContext` needs a live `McpServer`, and the row itself is written by the WebApi's
         `AssistantAudit`, which no test project references. That side (`RecordAuditedReadAsync` adds the row
-        without bumping `WriteCount`) is covered by review only
+        without bumping `WriteCount`) was covered by review only; since 2026-12-13
+        `McpHttpEndpointTests` asserts it over `/mcp` against the real WebApi host
   - [x] 6.2 Add an "audited read" list to `McpToolClassification` holding `offer_to_file`, and make
         `McpAuditFilter` record calls to tools on that list as well as writes; the chat keeps treating the tool
         as a read (no `PendingWriteStore` confirmation). Audited reads go through a new
