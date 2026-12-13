@@ -399,7 +399,7 @@
         transcription - **38 turns, ~30 drafts** - is what the shipped 1,000,000-token allowance buys. That is
         the first real figure this feature has had, and it is the answer to "is the default sane": for a day
         spent entering history, no; for a day of ordinary use, comfortably yes
-  - [ ] 10.2 ⚠️ **The ledger recorded zero cache tokens across all 38 turns** - 993,999 input, 28,501 output,
+  - [x] 10.2 ⚠️ **The ledger recorded zero cache tokens across all 38 turns** - 993,999 input, 28,501 output,
         **0 write, 0 read**. A streamed turn reports `in 19,244 · write 0 · read 0` and the next `in 19,261 ·
         write 0 · read 0`: no write to explain a later read, and no fall in input. Two things it is *not* - the
         system prompt is carried when streaming (a streamed turn quotes its own instruction about fuel

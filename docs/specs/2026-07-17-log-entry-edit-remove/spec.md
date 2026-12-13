@@ -1,8 +1,11 @@
+---
+status: done
+status_updated: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Log Entry Edit & Remove
 > Created: 2026-07-17
-> Status: Complete
 
 ## Overview
 

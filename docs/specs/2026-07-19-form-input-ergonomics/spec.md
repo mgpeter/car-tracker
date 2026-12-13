@@ -1,8 +1,13 @@
+---
+status: done
+status_note: ". 395 front-end tests; validation inline on all sheets, date defaults +"
+status_updated: 2026-12-13
+completed: 2026-07-19
+---
 # Spec Requirements Document
 
 > Spec: Form validation + frictionless data entry
 > Created: 2026-07-19
-> Status: Complete
 
 ## Overview
 

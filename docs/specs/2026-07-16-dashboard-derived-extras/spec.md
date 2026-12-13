@@ -1,8 +1,11 @@
+---
+status: done
+status_updated: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Dashboard Derived Extras - tank range, service-interval templates, units toggle
 > Created: 2026-07-16
-> Status: Complete
 
 ## Overview
 

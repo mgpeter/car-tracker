@@ -1,8 +1,14 @@
+---
+status: done
+status_note: "shipped 2026-08-09; migrated from legacy status line"
+status_updated: 2026-12-13
+completed: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Log Table Search - free text over the rows already on screen
 > Created: 2026-08-08
-> Status: **Complete.** Shipped 2026-08-09 in `05885e5` (six screens wired, 486 front-end tests; the `VERSION`
+> History: **Complete.** Shipped 2026-08-09 in `05885e5` (six screens wired, 486 front-end tests; the `VERSION`
 > bump was missed and corrected a commit later in `4b178c2`). The whole of task 6, including the 360px strip
 > check deferred out of 2.4, was verified by the owner on the deployed build; closed 2026-08-17.
 >

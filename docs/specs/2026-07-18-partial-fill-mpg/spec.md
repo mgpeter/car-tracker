@@ -1,8 +1,11 @@
+---
+status: done
+status_updated: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Partial Fills and Tank-to-Tank MPG
 > Created: 2026-07-18
-> Status: Complete
 
 ## Overview
 

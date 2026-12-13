@@ -108,7 +108,7 @@ These are the tasks to be completed for the spec detailed in
         `meta.legal != null`, with a test for both states. Keep the jargon guard green.
   - [x] 5.6 Verify all tests pass and the contract diff is still additive.
 
-- [~] 6. **Ship**
+- [ ] 6. **Ship**
   - [x] 6.1 Whole suite green: **409 Domain, 346 Data, 61 Chat (one deliberate skip), 698 front-end**, plus
         `tsc -b` and `vite build` clean.
   - [ ] 6.2 Browser pass on a real database, signed out and signed in: the three pages in both themes and at

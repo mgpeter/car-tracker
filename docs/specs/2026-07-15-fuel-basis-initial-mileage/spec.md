@@ -1,8 +1,11 @@
+---
+status: done
+status_updated: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Fuel Basis and Initial Mileage
 > Created: 2026-07-15
-> Status: Complete
 
 ## Overview
 

@@ -1,8 +1,14 @@
+---
+status: done
+status_note: "shipped 2026-08-14; migrated from legacy status line"
+status_updated: 2026-12-13
+completed: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: In-App Chat Assistant - conversational access and photo-to-record drafting
 > Created: 2026-08-06
-> Status: **Complete, with one meter still unexplained.** Shipped `0.14.0` on 2026-08-14, with `0.15.0` and
+> History: **Complete, with one meter still unexplained.** Shipped `0.14.0` on 2026-08-14, with `0.15.0` and
 > `0.16.1` behind it, and dogfooded to a close on 2026-08-22. Every task group is done: the spikes, the
 > groundwork in the existing surfaces, `EntrySource.Chat`, the shared tool catalogue, the confirm-before-write
 > loop, the daily cost ceiling, the three streaming endpoints, files in and classification out, the surface -

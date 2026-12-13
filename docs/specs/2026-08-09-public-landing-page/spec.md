@@ -1,8 +1,14 @@
+---
+status: done
+status_note: "shipped 2026-08-09; migrated from legacy status line"
+status_updated: 2026-12-13
+completed: 2026-12-13
+---
 # Spec Requirements Document
 
 > Spec: Public Landing Page - what a signed-out visitor sees
 > Created: 2026-08-09
-> Status: **Complete.** Shipped 2026-08-09 in `f4a677b` (0.10.0), then **rewritten in 0.11.0** - the first cut was assembled
+> History: **Complete.** Shipped 2026-08-09 in `f4a677b` (0.10.0), then **rewritten in 0.11.0** - the first cut was assembled
 > from the README and mission and so was written for engineers, saying "MCP", "self-hosted", "derived" and
 > "a class of bug the schema forecloses" to an audience of car owners. `LandingPage.test.tsx` now carries a
 > jargon guard over those terms, which went red on all five and is how it earned its place.

@@ -1,8 +1,12 @@
+---
+status: done
+status_updated: 2026-12-13
+completed: 2026-08-07
+---
 # Spec Requirements Document
 
 > Spec: Head-Gasket Watch - checks as an issue's early-warning
 > Created: 2026-07-16
-> Status: Complete (2026-08-07)
 
 ## Overview
 

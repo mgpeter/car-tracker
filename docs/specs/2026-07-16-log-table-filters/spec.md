@@ -1,8 +1,13 @@
+---
+status: done
+status_note: "- all four logs wired: fuel + expenses shipped first, tasks (kind chips + priority select, default priority-then-target sort) and equipment (status chips + category select, list stays grouped) followed"
+status_updated: 2026-12-13
+completed: 2026-07-19
+---
 # Spec Requirements Document
 
 > Spec: Filter, Sort & Search on the Log Tables
 > Created: 2026-07-16
-> Status: Complete (2026-07-19) - all four logs wired: fuel + expenses shipped first, tasks (kind chips + priority select, default priority-then-target sort) and equipment (status chips + category select, list stays grouped) followed
 
 ## Overview
 
