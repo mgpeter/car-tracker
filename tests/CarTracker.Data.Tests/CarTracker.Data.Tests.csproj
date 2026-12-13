@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
@@ -42,6 +43,12 @@
     <ProjectReference Include="..\..\src\CarTracker.ModelContextProtocol\CarTracker.ModelContextProtocol.csproj" />
     <!-- Same reason: the chat's spending ledger is a table, and a budget that only passes against a fake is not one. -->
     <ProjectReference Include="..\..\src\CarTracker.Chat\CarTracker.Chat.csproj" />
+    <!--
+      The WebApi itself, for McpHttpEndpointTests only: the scope split between read and write tokens is decided by
+      the host's authentication handler, its McpRead/McpWrite policies and the SDK's authorization filters, and
+      none of that exists below the WebApi. Hosted in-process by WebApplicationFactory against the same Postgres.
+    -->
+    <ProjectReference Include="..\..\src\CarTracker.WebApi\CarTracker.WebApi.csproj" />
   </ItemGroup>
 
 </Project>

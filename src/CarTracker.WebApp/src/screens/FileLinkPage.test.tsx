@@ -16,6 +16,12 @@ import { FileLinkPage } from './FileLinkPage'
 const SERVER_BUILT =
   '/file?vehicle=BT53%20AKJ&type=PartsReceipt&title=Coolant%20%26%20thermostat%20%237%20%2B%20VAT%20%C2%A363.20%20%25off&date=2026-11-14&expenseEntryId=412'
 
+/**
+ * Kept byte for byte equal to `McpHttpEndpointTests.MotPath` on the server: the link `offer_to_file` returns over
+ * `/mcp` to a read-scope assistant token for an MOT certificate.
+ */
+const MCP_MOT_LINK = '/file?vehicle=BT53%20AKJ&type=MOT&title=MOT%20pass%208%20Jul%202026&date=2026-07-08'
+
 const GARAGE = [
   { registration: 'FR02 OTH', isDefault: false, status: 'Active' },
   { registration: 'BT53 AKJ', isDefault: true, status: 'Active' },
@@ -108,6 +114,17 @@ describe('FileLinkPage', () => {
     await screen.findByText(/landed on documents/)
     expect(query().get('title')).toBe('Coolant & thermostat #7 + VAT £63.20 %off')
     expect(query().get('expenseEntryId')).toBe('412')
+  })
+
+  it('sends the MOT link an MCP client was given to Documents, titled and dated', async () => {
+    renderAt(MCP_MOT_LINK)
+
+    await screen.findByText(/landed on documents/)
+    expect(screen.getByTestId('path')).toHaveTextContent('/bt53akj/documents')
+    expect(Object.fromEntries(query())).toEqual({
+      file: '1', type: 'MOT', title: 'MOT pass 8 Jul 2026', date: '2026-07-08',
+    })
+    expect(screen.getByTestId('how')).toHaveTextContent('REPLACE')
   })
 
   it('sends an unknown category to Documents as Other', async () => {
