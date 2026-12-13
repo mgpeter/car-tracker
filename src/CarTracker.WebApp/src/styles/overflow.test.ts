@@ -85,3 +85,53 @@ describe('the table search box draws its own field', () => {
     )
   })
 })
+
+/**
+ * The legal documents at phone width (privacy-cookies-and-terms 6.2, assumed: A1).
+ *
+ * The by-hand pass would have opened /privacy, /cookies and /terms on a phone. jsdom cannot, so this holds the
+ * two properties that keep a prose page inside a narrow screen: the prose is capped by a measure rather than
+ * given a width, and the one block that cannot be made narrow - the storage table on /cookies - scrolls inside
+ * its own box rather than widening the document.
+ */
+describe('the legal documents fit a phone', () => {
+  /** Every top-level rule whose selector list starts with a `.legal` class, with its declarations. */
+  async function legalRules(): Promise<{ selector: string; body: string }[]> {
+    const css = await readFile(COMPONENTS, 'utf8')
+    return [...css.matchAll(/\n(\.legal[^{]*)\{([^}]*)\}/g)].map((m) => ({ selector: m[1]!.trim(), body: m[2]! }))
+  }
+
+  it('finds the rules, so a renamed class cannot pass this by matching nothing', async () => {
+    const selectors = (await legalRules()).map((r) => r.selector)
+    expect(selectors.length).toBeGreaterThan(5)
+    expect(selectors).toContain('.legal-table')
+  })
+
+  it('sets no fixed width or min-width on any of them, only a max-width', async () => {
+    for (const { selector, body } of await legalRules()) {
+      expect(body, `${selector} fixes a width a phone cannot hold`).not.toMatch(/(^|[\s;])(min-)?width:\s*\d+(px|rem|em)/)
+    }
+  })
+
+  it('caps the prose by a measure in ch, which shrinks with the screen', async () => {
+    const prose = (await legalRules()).find((r) => r.selector.startsWith('.legal h1'))
+    expect(prose?.body).toMatch(/max-width:\s*68ch/)
+  })
+
+  it('scrolls the storage table inside its own box rather than widening the page', async () => {
+    const css = await readFile(COMPONENTS, 'utf8')
+    const rule = declarations(css, '.legal-table')
+
+    expect(rule).not.toBeNull()
+    // A table is display: table and grows to its content; block plus overflow-x is what lets it scroll.
+    expect(rule).toMatch(/display:\s*block/)
+    expect(rule).toMatch(/overflow-x:\s*auto/)
+    expect(rule).toMatch(/max-width:\s*68ch/)
+  })
+
+  it('keeps nowrap cells inside that scrolling table and nowhere else on the page', async () => {
+    for (const { selector, body } of await legalRules()) {
+      if (/white-space:\s*nowrap/.test(body)) expect(selector, `${selector} cannot wrap outside the table`).toMatch(/^\.legal-table/)
+    }
+  })
+})

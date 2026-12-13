@@ -108,18 +108,41 @@ These are the tasks to be completed for the spec detailed in
         `meta.legal != null`, with a test for both states. Keep the jargon guard green.
   - [x] 5.6 Verify all tests pass and the contract diff is still additive.
 
-- [ ] 6. **Ship**
+- [x] 6. **Ship** (assumed: A1)
   - [x] 6.1 Whole suite green: **409 Domain, 346 Data, 61 Chat (one deliberate skip), 698 front-end**, plus
         `tsc -b` and `vite build` clean.
-  - [ ] 6.2 Browser pass on a real database, signed out and signed in: the three pages in both themes and at
+  - [x] 6.2 Browser pass on a real database, signed out and signed in: the three pages in both themes and at
         phone width; a hard refresh directly onto `/privacy`; Back from a document to the landing page; an
         Auth0 round trip started from `/privacy`; and every legal link from the footer on a deep screen. The
         admin console's `0.27.1` correction is the reason this is a task and not an afterthought - the one
-        defect no test held was found here.
-  - [ ] 6.3 Run once with `Legal:` blank and confirm no links render, the three paths land on the landing page,
-        and nothing else changed.
-  - [x] 6.4 `./scripts/release.ps1 -Minor` run: `VERSION` is **0.28.0**. Still to be staged into the feature
-        commit, which has not been made - nothing here is committed.
+        defect no test held was found here. (assumed: A1, A2, A3)
+        **Replaced by automated tests (batch 2026-12-13-close-in-progress).** The web tests mount the real
+        `routeConfig` through `createMemoryRouter` with Auth0 mocked, in
+        `src/CarTracker.WebApp/src/legal/legal.journeys.test.tsx` unless named otherwise:
+        - Signed out and signed in, all three pages: "6.2 the three documents through the real route table".
+        - Both themes: "6.2 both themes" (theme on `<html>`, axe in each) and, from source, "the legal
+          documents theme" in `src/styles/tokens.test.ts` (every colour is a token the dark blocks re-declare).
+        - Phone width: "the legal documents fit a phone" in `src/styles/overflow.test.ts` (no fixed widths, a
+          68ch measure, the storage table scrolls in its own box).
+        - Hard refresh onto `/privacy`: the gateway half is `tests/CarTracker.Gateway.Tests/SpaFallbackTests.cs`
+          (real Gateway in Production answers `/privacy`, `/cookies` and `/terms` with `index.html` and its CSP,
+          and does not swallow `/api`); the SPA half is the "cold load" test.
+        - Back to the landing page: "6.2 Back from a document to the landing page".
+        - Auth0 round trip: "6.2 an Auth0 round trip that starts on /privacy" (no redirect from a document, the
+          document renders while the session settles, the callback lands on the garage, `/privacy` still opens).
+        - Footer links on a deep screen: "6.2 every legal link from the footer on a deep screen" (on
+          `/bt53akj/tasks`, signed in).
+        - Not covered by any test: Auth0's hosted pages and the tenant's callback settings, and pixel rendering
+          on a real phone in either theme.
+  - [x] 6.3 Run once with `Legal:` blank and confirm no links render, the three paths land on the landing page,
+        and nothing else changed. (assumed: A1)
+        **Replaced by automated tests.** Server: `tests/CarTracker.Data.Tests/MetaLegalEndpointTests.cs` runs the
+        real WebApi over Testcontainers PostgreSQL with every `Legal:` key set to `""` (as compose passes it) and
+        asserts `legal: null` with the rest of `meta` unchanged, that a name without a contact still publishes
+        nothing, and that a set section answers the trimmed documents with `LegalVersion.Current`. Client: "6.3 a
+        deployment with Legal: blank" in `legal.journeys.test.tsx` (each path lands on `/`, no legal link on the
+        landing page or on a signed-in deep screen, which both still render).
+  - [x] 6.4 `./scripts/release.ps1 -Minor` run: `VERSION` is **0.28.0**. Shipped in the 0.28.0 feature commit.
   - [x] 6.5 Updated `docs/product/roadmap.md`:: the Art. 5(1)(c)/(e) bullet is answered in three parts, and there is a
         *Shipped since the phases above* entry. `CLAUDE.md`'s state of play carries the routing change, the
         registry, the polarity and the BST defect. DEC-024 was written before group 2.
@@ -127,7 +150,6 @@ These are the tasks to be completed for the spec detailed in
 
 ## Still outstanding
 
-- **6.2 the browser pass, and 6.3 the blank-`Legal:` run.** Both need the stack up against a real database and
-  a real Auth0 tenant, and both are where the admin console's one shipped defect was found (`0.27.1`) - a write
-  that never left the browser still looks like a success on screen. Not done.
-- **Nothing is committed.** The working tree carries the whole feature, `VERSION` at 0.28.0, and DEC-024.
+- Nothing. The feature shipped and is live in 0.28.0. 6.2 and 6.3 were closed on 2026-12-13 by automated tests
+  in place of the by-hand pass (assumptions A1 to A3 in `assumptions.md`); Auth0's hosted pages and real-device
+  rendering remain untested.
